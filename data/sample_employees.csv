@@ -1,0 +1,16 @@
+nombre,edad,salario,departamento,ciudad,experiencia_anos
+Ana García,25,32000,IT,CDMX,2
+Luis Pérez,30,45000,HR,GDL,5
+María López,,55000,IT,MTY,8
+Carlos Ruiz,35,48000,Finance,CDMX,7
+Ana García,25,32000,IT,CDMX,2
+Sofia Torres,28,,Marketing,GDL,3
+Pedro Sánchez,42,62000,IT,MTY,15
+Laura Díaz,31,41000,HR,,6
+Roberto Flores,27,35000,Finance,CDMX,4
+Diana Morales,33,52000,IT,GDL,9
+,29,38000,Marketing,MTY,4
+Miguel Herrera,38,58000,Finance,CDMX,12
+Valentina Cruz,24,28000,HR,GDL,1
+Fernando Reyes,45,72000,IT,MTY,20
+Isabel Navarro,32,46000,Marketing,CDMX,7

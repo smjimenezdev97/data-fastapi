@@ -309,3 +309,135 @@ curl -X POST http://localhost:8000/analysis/quality \
 ```
 
 ![Alertas de calidad](screenshots/alertas.png)
+
+# PREGUNTAS
+## Si el volumen de datos creciera significativamente (datasets grandes, múltiples fuentes externas y ejecuciones ETL concurrentes), ¿qué cambios implementarían en la arquitectura para garantizar rendimiento, trazabilidad del pipeline y manejo eficiente de recursos?
+Si el volumen de datos crece significativamente (datasets grandes, múltiples fuentes externas y procesos ETL concurrentes), la arquitectura debe evolucionar para mantener el rendimiento, la trazabilidad del pipeline y el uso eficiente de recursos.
+
+### Procesamiento distribuido
+
+Se pueden usar herramientas de procesamiento distribuido para manejar grandes volúmenes de datos.
+
+Ejemplos:
+~ Apache Spark
+~ Hadoop
+
+Estas tecnologías permiten:
+~ Procesar datos en varios nodos al mismo tiempo
+~ Reducir el tiempo de ejecución de procesos ETL
+~ Escalar fácilmente cuando aumenta el volumen de datos
+
+### Orquestación de pipelines ETL
+
+Para manejar múltiples procesos ETL concurrentes se utiliza un orquestador de workflows.
+
+Ejemplo:
+~ Apache Airflow
+
+Beneficios:
+~ Programar y controlar ejecuciones ETL
+~ Monitorear cada etapa del pipeline
+~ Reintentar tareas que fallen automáticamente
+
+### Arquitectura basada en microservicios
+
+Dividir el sistema en microservicios independientes permite:
+~ Escalar solo los componentes que lo necesiten
+~ Separar servicios como:
+  ~ Ingestion de datos
+  ~ Procesamiento ETL
+  ~ Almacenamiento
+  ~ Análisis
+
+Esto mejora el rendimiento y la mantenibilidad.
+
+### Uso de colas de mensajes
+
+Para manejar ejecuciones concurrentes se pueden usar colas de mensajes.
+
+Ejemplos:
+~ Apache Kafka
+~ RabbitMQ
+
+Permiten:
+~ Procesar tareas de forma asíncrona
+~ Distribuir cargas entre múltiples workers
+~ Evitar saturar el sistema
+
+### Almacenamiento escalable
+
+Para grandes datasets es recomendable usar:
+~ Data Lakes o almacenamiento distribuido
+~ Bases de datos optimizadas para analítica
+
+Ejemplos:
+~ Amazon S3
+~ Google BigQuery
+
+> Esto permite almacenar grandes volúmenes de datos de forma eficiente.
+
+### Trazabilidad y monitoreo del pipeline
+
+Para garantizar trazabilidad se implementa:
+~ Logs detallados
+~ Versionado de datasets
+~ Herramientas de monitoreo
+
+Ejemplos:
+~ Prometheus
+~ Grafana
+
+## ¿Qué mecanismos podrían incorporar para asegurar calidad, versionado y reproducibilidad de los datos procesados ? 
+Para asegurar la calidad, versionado y reproducibilidad de los datos procesados, se pueden implementar varios mecanismos dentro del pipeline de datos:
+
+### Validación y control de calidad de datos
+
+Antes de procesar los datos se deben aplicar reglas de validación, como:
+~ Verificar los valores faltantes
+~ Detectar los datos duplicados
+~ Validar los tipos de datos
+~ Comprobar los rangos válidos
+
+> Esto ayuda a garantizar que los datos utilizados en el análisis sean correctos y confiables.
+
+### Versionado de datos
+
+El versionado permite guardar diferentes versiones de un dataset cada vez que se modifica o se ejecuta un proceso ETL.
+
+Herramientas que permiten esto:
+~ DVC
+~ Git
+
+Con esto se puede:
+~ Revertir a versiones anteriores
+~ Auditar cambios en los datos
+~ Asociar cada análisis con la versión exacta de los datos utilizados
+
+### Registro y trazabilidad del pipeline
+
+Se deben registrar todas las etapas del procesamiento:
+~ Origen de los datos
+~ Transformaciones realizadas
+~ Fecha y hora de ejecución
+~ Versión del código utilizado
+
+> Esto permite saber cómo se generó cada resultado.
+
+### Uso de metadatos
+
+Guardar los metadatos sobre los datasets, por ejemplo:
+~ Fuente de datos
+~ Fecha de actualización
+~ Responsable del dataset
+~ Descripción de variables
+
+> Esto facilita la auditoría y comprensión de los datos.
+
+### Reproducibilidad del pipeline
+
+Para asegurar que los resultados puedan reproducirse:
+~ Usar los scripts automatizados para el ETL
+~ Guardar la configuración del entorno
+~ Utilizar los contenedores como Docker
+
+> De esta manera cualquier persona puede ejecutar el mismo pipeline y obtener los mismos resultados.
